@@ -17,14 +17,17 @@
     dest: "{{ item.dest }}"
     owner: "{{ adm_user }}"
     group: "{{ adm_group }}"
-    mode: '0644'
-    backup: true
+    mode: "{{ '0600' if item.src in ['.env.j2', 'docker-compose.yml.j2', 'settings.xml.j2'] else '0644' }}"
+    backup: false
+  diff: false
   loop:
     - { src: '.env.j2', dest: '{{ loki_home }}/.env' }
     - { src: 'docker-compose.yml.j2', dest: '{{ loki_home }}/docker-compose.yml' }
     - { src: 'loki-local-config.yml.j2', dest: '{{ loki_home }}/loki-local-config.yml' }
+  register: loki_files
 
-- name: Restart loki
-  ansible.builtin.shell: echo success
-  notify:
-    Restart loki
+- name: Ensure loki is running and apply changed configuration
+  community.docker.docker_compose_v2:
+    project_src: "{{ loki_home }}"
+    state: present
+    recreate: "{{ 'always' if (loki_files.changed) else 'auto' }}"

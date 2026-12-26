@@ -11,9 +11,9 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.loki.entrypoints=web,websecure"
       - "traefik.http.routers.loki.rule=Host(`${trf_domain}`) && PathPrefix(`/loki`)"
-    {% if use_traefik_tls %}
+{% if use_traefik_tls %}
       - "traefik.http.routers.loki.tls=true"
-    {% endif %}
+{% endif %}
 {% endif %}
     ports:
       - "{{ loki_port }}:3100"
@@ -23,9 +23,9 @@ services:
     restart: unless-stopped
 {% if use_extra_hosts %}
     extra_hosts:
-    {% for host in extra_hosts %}
-    - {{ host }}
-    {% endfor %}
+{% for host in extra_hosts %}
+      - {{ host }}
+{% endfor %}
 {% endif %}
 {% if use_dkr_net %}
     networks:
