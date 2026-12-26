@@ -4,6 +4,8 @@ Loki 설정과 영속 저장 경로를 준비해 로그 수집 서비스를 시�
 
 기동 실패가 플레이북에 전달됩니다. 변경이 없으면 프로젝트 전체를 내렸다 올리지 않습니다.
 
+[전체 Ansible Role 목록과 사용 가이드](https://github.com/codesuiteapp/ansible-roles/blob/main/docs/roles.md)
+
 ## 사용 가이드
 
 1. [설치와 첫 실행](docs/getting-started.md)
